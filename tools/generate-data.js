@@ -152,8 +152,8 @@ unitKerja.filter(u => !u.bubar).forEach(u => {
 // ---------- SIMPAN ----------
 const root = path.join(__dirname, '..', 'data');
 fs.mkdirSync(path.join(root, 'excel'), { recursive: true });
-Object.entries({ master, baseline, current, manning, trainee, outsource }).forEach(([nama, isi]) =>
-    fs.writeFileSync(path.join(root, `${nama}.json`), JSON.stringify(isi)));
+fs.writeFileSync(path.join(root, 'demo-data.js'),
+    `window.DEMO_DATA = ${JSON.stringify({ master, baseline, current, manning, trainee, outsource })};\n`);
 
 function excel(nama, sheets) {
     const wb = XLSX.utils.book_new();

@@ -117,10 +117,16 @@
 
                         <div>
                             <h2 class="text-xl font-black text-slate-800">
-                                Upload Data Excel
+                                Coba dengan Data Sendiri
                             </h2>
                             <p class="text-xs text-slate-500 mt-1">
-                                Semua file wajib diisi agar dashboard dapat berjalan.
+                                Upload Master, Baseline, dan Existing. Data diproses dan disimpan di browser kamu saja.
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">Template:
+                                <a class="font-bold text-teal-700 underline mr-2" href="data/excel/1_master_posisi.xlsx" download>Master</a>
+                                <a class="font-bold text-teal-700 underline mr-2" href="data/excel/2_baseline.xlsx" download>Baseline</a>
+                                <a class="font-bold text-teal-700 underline mr-2" href="data/excel/3_existing.xlsx" download>Existing</a>
+                                <a class="font-bold text-teal-700 underline mr-2" href="data/excel/4_manning.xlsx" download>Manning</a>
                             </p>
                         </div>
                     </div>
@@ -179,7 +185,7 @@
                     <div class="mt-8 flex gap-3">
 
                         <button id="clearButtonModal" class="w-1/3 border border-red-200 hover:bg-red-600 hover:text-white text-red-600 text-xs font-black uppercase tracking-widest py-3 rounded-full transition-all">
-                            Clear
+                            Reset Demo
                         </button>
 
                         <button id="btn-process-upload-modal" class="w-2/3 bg-slate-900 hover:bg-teal-600 text-white text-xs font-black uppercase tracking-widest py-3 rounded-full transition-all">
@@ -224,6 +230,8 @@
     <script src="js/core/state.js"></script>
     <script src="js/core/utils.js"></script>
     <script src="js/core/excel-parser.js"></script>
+    <script src="data/demo-data.js"></script>
+    <script src="js/core/demo.js"></script>
     <script src="js/core/router.js"></script>
     <script src="js/ui/overlay.js"></script>
     <script src="js/ui/sidebar.js"></script>

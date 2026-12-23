@@ -1,6 +1,9 @@
 // FUNGSI UTAMA MEMBACA DATA FILE CSV
 async function initDashboard() {
     try {
+        // 0. Demo Mode: isi data contoh kalau perlu
+        await siapkanDataDemo();
+
         // 1. Coba load dari IndexedDB
         const [master, baseline, current, meta, bibit, tad, manning] = await Promise.all([
             idbGet('master'),

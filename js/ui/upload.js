@@ -354,8 +354,22 @@ async function handleUploadProcess() {
          }
 
          // ===== Parse Master =====
-             const oldMeta = (await idbGet('meta')) || {};
-         const newMeta = { ...oldMeta };
+         const oldMeta = (await idbGet('meta')) || {};
+
+         // Dari data contoh ke data sendiri: ketiga file harus diganti sekaligus supaya tidak tercampur
+         if (oldMeta.demo && !(masterFile && baselineFile && currentFile)) {
+             hideProcessingOverlay();
+             if (btnUpload) { btnUpload.disabled = false; btnUpload.classList.remove('opacity-60', 'cursor-not-allowed'); }
+             if (btnModal) { btnModal.disabled = false; btnModal.classList.remove('opacity-60', 'cursor-not-allowed'); }
+             setStatus('Upload Master Posisi, Baseline, dan Existing sekaligus.', 'text-red-500');
+             return;
+         }
+
+         const newMeta = { ...oldMeta, demo: false };
+         if (oldMeta.demo && !manningFile) {
+             await idbClear('manning');
+             delete newMeta.manning;
+         }
 
          // ===== Master =====
          if (masterFile) {

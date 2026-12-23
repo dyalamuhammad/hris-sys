@@ -1,17 +1,4 @@
 function getUserName() {
-    const cookies = document.cookie.split(';');
-    for (let cookie of cookies) {
-        const [name, value] = cookie.trim().split('=');
-        if (name === 'hc_session') {
-            try {
-                const decoded = atob(value);
-                const [email, userName, timestamp] = decoded.split(':');
-                return userName;
-            } catch (e) {
-                return CONFIG.userDemo;
-            }
-        }
-    }
     return CONFIG.userDemo;
 }
 
@@ -57,27 +44,6 @@ function renderSidebar() {
                                     <span class="text-sm font-bold opacity-0 group-hover:opacity-100 group-[.open]:opacity-100 transition-opacity duration-300 whitespace-nowrap">Dashboard</span>
                                 </a>
                                 
-                                <!-- Pencarian Posisi -->
-                                <a href="position_analysis.html" class="flex items-center gap-3 px-2 py-1 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded transition-colors overflow-hidden">
-                                    <div class="min-w-10 size-10 flex items-center justify-center rounded-full flex-shrink-0">
-                                        <span class="material-symbols-outlined">search</span>
-                                    </div>
-                                    <span class="text-sm font-bold opacity-0 group-hover:opacity-100 group-[.open]:opacity-100 transition-opacity duration-300 whitespace-nowrap">Pencarian Posisi</span>
-                                </a>
-                                <!-- Pencarian Pegawai -->
-                                <a href="employee_analysis.html" class="flex items-center gap-3 px-2 py-1 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded transition-colors overflow-hidden">
-                                    <div class="min-w-10 size-10 flex items-center justify-center rounded-full flex-shrink-0">
-                                        <span class="material-symbols-outlined">badge</span>
-                                    </div>
-                                    <span class="text-sm font-bold opacity-0 group-hover:opacity-100 group-[.open]:opacity-100 transition-opacity duration-300 whitespace-nowrap">Biodata Pegawai</span>
-                                </a>
-                                <!-- Pencarian Kantor Jaringan -->
-                                <a href="data_jaringan.html" class="flex items-center gap-3 px-2 py-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors overflow-hidden">
-                                    <div class="min-w-10 size-10 flex items-center justify-center rounded-full flex-shrink-0">
-                                        <span class="material-symbols-outlined">storefront</span>
-                                    </div>
-                                    <span class="text-sm font-bold opacity-0 group-hover:opacity-100 group-[.open]:opacity-100 transition-opacity duration-300 whitespace-nowrap">Data Jaringan</span>
-                                </a>
                             </div>
                         </nav>
                     </div>
@@ -88,9 +54,6 @@ function renderSidebar() {
                                 <p class="text-xs font-bold truncate">${userName}</p>
                                 <p class="text-[10px] text-slate-500 truncate">${CONFIG.jabatanUser}</p>
                             </div>
-                            <button onClick='handleLogout()' class="text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 group-[.open]:opacity-100 transition-opacity duration-300 flex-shrink-0">
-                                <span class="material-symbols-outlined text-sm">logout</span>
-                            </button>
                         </div>
                     </div>
                 `;
@@ -114,24 +77,4 @@ function setupSidebarToggle() {
         sidebar.classList.remove('open');
         overlay.classList.add('hidden');
     });
-}
-
-function handleLogout() {
-    // 1. Hapus cookie session
-    document.cookie = 'hc_session=; path=/; max-age=0';
-    document.cookie = 'user_email=; path=/; max-age=0';
-    document.cookie = 'user_name=; path=/; max-age=0';
-
-    // 2. Hapus semua data pegawai dari localStorage
-    localStorage.removeItem('hc_pegawai_data'); // data pegawai
-    localStorage.removeItem('hc_upload_count'); // batch counter
-
-    // 3. (Opsional) Reset variabel global jika masih di halaman yang sama
-    if (typeof allData !== 'undefined') {
-        allData = [];
-        uploadCounter = 0;
-    }
-
-    // 4. Redirect ke halaman login
-    window.location.href = '/login.html';
 }

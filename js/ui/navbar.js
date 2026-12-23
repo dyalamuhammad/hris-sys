@@ -26,7 +26,8 @@ function renderNavbar() {
                                 </button>
                                 <div>
                                     <p class="hn-title">Headcount Monitoring</p>
-                                    <h1 class="hn-sub">${CONFIG.perusahaan} · Perusahaan fiktif, data contoh</h1>
+                                    ${appState.meta.demo ? '<span class="inline-block rounded-full bg-amber-100 text-amber-800 text-[10px] font-black uppercase tracking-wider px-2 py-0.5">Demo · Data fiktif</span>' : ''}
+                                    <h1 class="hn-sub">${appState.meta.demo ? `${CONFIG.perusahaan} · Perusahaan fiktif, data contoh` : 'Data kamu · tersimpan di browser ini saja'}</h1>
                                 </div>
                             </div>
                             <div class="hn-group">
@@ -41,8 +42,9 @@ function renderNavbar() {
                                     <span class="hn-file" id="current-date" title="${appState.meta.current}">${appState.meta.current}</span>
                                 </div>
                                 <button id="changeDataBtn" class="hn-btn hn-rose">
-                                    <span class="material-symbols-outlined text-base">swap_horiz</span>Ganti Data
+                                    <span class="material-symbols-outlined text-base">swap_horiz</span>${appState.meta.demo ? 'Coba Data Sendiri' : 'Ganti Data'}
                                 </button>
+                                ${appState.meta.demo ? '' : `<button onclick="resetDemo()" class="hn-btn hn-rose"><span class="material-symbols-outlined text-base">restart_alt</span>Reset Demo</button>`}
                                 <button id="exportDataBtn" class="hn-btn hn-teal">
                                     <span class="material-symbols-outlined text-base">file_export</span>Export Baseline
                                 </button>
@@ -134,29 +136,20 @@ navContainer.dataset.scrollInitialized = 'true';
     }
 
     if (clearButtonModal) {
-        clearButtonModal.addEventListener('click', async (e) => {
-            const confirmed = confirm(
-                'Apakah Anda yakin ingin menghapus semua data yang digunakan pada dashboard saat ini?'
-            );
-
-            if (!confirmed) return;
-
-            await idbClearAll();
-            window.location.reload();
-        });
+        clearButtonModal.onclick = resetDemo;
     }
 
     if (closeChangeDataModal) {
-        closeChangeDataModal.addEventListener('click', closeModal);
+        closeChangeDataModal.onclick = closeModal;
     }
 
     // Klik area luar popup untuk menutup
     if (changeDataModal) {
-        changeDataModal.addEventListener('click', (e) => {
+        changeDataModal.onclick = (e) => {
             if (e.target === changeDataModal) {
                 closeModal();
             }
-        });
+        };
     }
     const fileConfigs = [{
         input: 'upload-master',
@@ -184,9 +177,10 @@ navContainer.dataset.scrollInitialized = 'true';
         const el = document.getElementById(input);
         const filename = appState.meta[key];
 
+       el.parentElement.querySelector('.file-used-msg')?.remove();
        if (filename) {
             el.insertAdjacentHTML('afterend', `
-                            <div class="mt-1 text-xs text-slate-500">
+                            <div class="file-used-msg mt-1 text-xs text-slate-500">
                                 File yang digunakan: <span class="font-medium text-slate-700">${filename}</span>
                             </div>
                         `);
@@ -203,8 +197,7 @@ navContainer.dataset.scrollInitialized = 'true';
         const el = document.getElementById(id);
         if (el) {
             // Hapus listener lama agar tidak numpuk
-            el.onchange = null;
-            el.addEventListener('change', () => validateFileInput(el, cols));
+            el.onchange = () => validateFileInput(el, cols);
         }
     });
 
@@ -252,7 +245,7 @@ navContainer.dataset.scrollInitialized = 'true';
 
     updateTotalCounts();
       const btnModal = document.getElementById('btn-process-upload-modal');
-if (btnModal) btnModal.addEventListener('click', handleUploadProcess);
+if (btnModal) btnModal.onclick = handleUploadProcess;
 }
 
 function updateBreadcrumbUI() {
