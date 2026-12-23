@@ -1,0 +1,4 @@
+# data asli jangan sampai ikut ter-commit
+*.xlsx
+# kecuali data fiktif
+!data/excel/*.xlsx

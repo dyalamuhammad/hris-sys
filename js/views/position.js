@@ -63,23 +63,13 @@ function renderLevelPosition(columnName, currentView, nextView) {
             // Jika Pusat, cukup filter berdasarkan Directorate dan RO saja
             return (d.DIRECTORATE || "").toLowerCase() === (appState.selectedDirectorate || "").toLowerCase() && 
                 (d.Group || "").toLowerCase() === (appState.selectedRO || "").toLowerCase();
-        } else if(isJaringan &&  isRegional) {
-            // console.log("REGIONALL BOSSS")
-            // Jika Non-Pusat (Jaringan), gunakan filter lengkap sampai ke Group/Cabang
+        } else if (isJaringan) {
+            // Jaringan: posisi diambil sesuai jenis kantor, dalam directorate yang sama
+            const jenis = isRegional ? ['regional', 'regional office']
+                : isArea ? ['area', 'rbc']
+                : isBranch ? ['branch'] : [];
             return (d.DIRECTORATE || "").toLowerCase() === (appState.selectedDirectorate || "").toLowerCase() &&
-            (d.Group || "").toLowerCase() === 'regional' || (d.Group || "").toLowerCase() === 'regional office' || (d.Group || "").toLowerCase() === 'area' || (d.Group || "").toLowerCase() === 'branch';
-        } else if(isJaringan && isArea) {
-            // console.log("AREA BOSSS")
-            // console.log("masuk jugaa")
-            // Jika Non-Pusat (Jaringan), gunakan filter lengkap sampai ke Group/Cabang
-            return (d.DIRECTORATE || "").toLowerCase() === (appState.selectedDirectorate || "").toLowerCase() &&
-            (d.Group || "").toLowerCase() === 'area';
-        } else if(isJaringan &&isBranch) {
-            // console.log("CABANG BOSSS")
-            // console.log("masuk jugaa")
-            // Jika Non-Pusat (Jaringan), gunakan filter lengkap sampai ke Group/Cabang
-            return (d.DIRECTORATE || "").toLowerCase() === (appState.selectedDirectorate || "").toLowerCase() &&
-                (d.Group || "").toLowerCase() === 'branch';
+                jenis.includes((d.Group || "").toLowerCase());
         }
     });
 
