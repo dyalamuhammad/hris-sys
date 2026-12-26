@@ -1,61 +1,63 @@
 function renderLevelSummary(sortedItems) {
-    // Group by level
-    const levelStats = {};
+  // Group by level
+  const levelStats = {};
 
-    // Hitung manning per level, FILTER by group
-    const currentGroup = appState.selectedGroup || appState.selectedCabang || "";
-    const manningByLevel = {};
-    (appState.dataManning || []).forEach(row => {
-        if (String(row.Group || "").trim().toLowerCase() !== currentGroup.trim().toLowerCase()) return;
-        const lvl = String(row.Level || "").trim();
-        const m = parseFloat(row.Manning) || 0;
-        if (lvl) manningByLevel[lvl] = (manningByLevel[lvl] || 0) + m;
-    });
+  // Hitung manning per level, FILTER by group
+  const currentGroup = appState.selectedGroup || appState.selectedCabang || "";
+  const manningByLevel = {};
+  (appState.dataManning || []).forEach((row) => {
+    if (
+      String(row.Group || "")
+        .trim()
+        .toLowerCase() !== currentGroup.trim().toLowerCase()
+    )
+      return;
+    const lvl = String(row.Level || "").trim();
+    const m = parseFloat(row.Manning) || 0;
+    if (lvl) manningByLevel[lvl] = (manningByLevel[lvl] || 0) + m;
+  });
 
-    sortedItems.forEach(item => {
-        const lvl = item.level || "N/A";
+  sortedItems.forEach((item) => {
+    const lvl = item.level || "N/A";
 
-        if (!levelStats[lvl]) {
-            levelStats[lvl] = {
-                level: lvl,
-                levelSort: item.levelSort,
-                baseline: 0,
-                realisasi: 0,
-                manning: 0
-            };
-        }
+    if (!levelStats[lvl]) {
+      levelStats[lvl] = {
+        level: lvl,
+        levelSort: item.levelSort,
+        baseline: 0,
+        realisasi: 0,
+        manning: 0,
+      };
+    }
 
-        levelStats[lvl].baseline += item.baseline;
-        levelStats[lvl].realisasi += item.realisasi;
-    });
+    levelStats[lvl].baseline += item.baseline;
+    levelStats[lvl].realisasi += item.realisasi;
+  });
 
-    Object.values(levelStats).forEach(s => {
-        s.manning = manningByLevel[s.level] || 0;
-    });
+  Object.values(levelStats).forEach((s) => {
+    s.manning = manningByLevel[s.level] || 0;
+  });
 
-    // Sort by level
-    const sorted = Object.values(levelStats)
-        .sort((a, b) => a.levelSort - b.levelSort);
+  // Sort by level
+  const sorted = Object.values(levelStats).sort(
+    (a, b) => a.levelSort - b.levelSort,
+  );
 
-    const rows = sorted.map(s => {
-        const gap = s.realisasi - s.baseline;
+  const rows = sorted
+    .map((s) => {
+      const gap = s.realisasi - s.baseline;
 
-        const gapColor =
-            gap > 0
-                ? 'text-blue-600'
-                : gap < 0
-                    ? 'text-red-600'
-                    : 'text-emerald-600';
+      const gapColor =
+        gap > 0
+          ? "text-blue-600"
+          : gap < 0
+            ? "text-red-600"
+            : "text-emerald-600";
 
-        const gapBg =
-            gap > 0
-                ? 'bg-blue-50'
-                : gap < 0
-                    ? 'bg-red-50'
-                    : 'bg-emerald-50';
-       
+      const gapBg =
+        gap > 0 ? "bg-blue-50" : gap < 0 ? "bg-red-50" : "bg-emerald-50";
 
-        return `
+      return `
             <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
 
                 <!-- Level -->
@@ -87,29 +89,31 @@ function renderLevelSummary(sortedItems) {
                 </td>
             </tr>
         `;
-    }).join('');
+    })
+    .join("");
 
-     // Calculate total
-        const totalBaseline = sorted.reduce((sum, s) => sum + s.baseline, 0);
-        const totalRealisasi = sorted.reduce((sum, s) => sum + s.realisasi, 0);
-        const totalGap = totalRealisasi - totalBaseline;
-        const totalManning = sorted.reduce((sum, s) => sum + s.manning, 0);
+  // Calculate total
+  const totalBaseline = sorted.reduce((sum, s) => sum + s.baseline, 0);
+  const totalRealisasi = sorted.reduce((sum, s) => sum + s.realisasi, 0);
+  const totalGap = totalRealisasi - totalBaseline;
+  const totalManning = sorted.reduce((sum, s) => sum + s.manning, 0);
 
-        const totalGapColor =
-            totalGap > 0 ? 'text-blue-600' :
-            totalGap < 0 ? 'text-red-600' :
-            'text-emerald-600';
+  const totalGapColor =
+    totalGap > 0
+      ? "text-blue-600"
+      : totalGap < 0
+        ? "text-red-600"
+        : "text-emerald-600";
 
-        const totalGapBg =
-            totalGap > 0 ? 'bg-blue-50' :
-            totalGap < 0 ? 'bg-red-50' :
-            'bg-emerald-50';
+  const totalGapBg =
+    totalGap > 0 ? "bg-blue-50" : totalGap < 0 ? "bg-red-50" : "bg-emerald-50";
 
-    return `
-        <div class="mb-6">
+  return `
+        <div class="mb-6 sm:mx-auto sm:w-fit">
 
             <!-- Section Header -->
-            <div class="flex items-center gap-3 mb-3">
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <div class="h-[1px] flex-1 bg-slate-200"></div>
                 <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">
                     Ringkasan per Level
                 </span>
@@ -122,7 +126,7 @@ function renderLevelSummary(sortedItems) {
 
                 <div class="overflow-x-auto custom-scrollbar">
 
-                    <table class="w-full min-w-[500px]">
+                    <table class="w-full sm:min-w-[500px]">
 
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200">
@@ -190,25 +194,34 @@ function renderLevelSummary(sortedItems) {
 }
 
 function getBibitTadByOutlet(outletName) {
-    const match = (arr) => (arr || []).filter(r =>
-        String(r.OUTLET || "").toLowerCase().trim() ===
-        String(outletName || "").toLowerCase().trim()
+  const match = (arr) =>
+    (arr || []).filter(
+      (r) =>
+        String(r.OUTLET || "")
+          .toLowerCase()
+          .trim() ===
+        String(outletName || "")
+          .toLowerCase()
+          .trim(),
     );
-    return {
-        bibit: match(appState.dataBibit),
-        tad: match(appState.dataTad)
-    };
+  return {
+    bibit: match(appState.dataBibit),
+    tad: match(appState.dataTad),
+  };
 }
 
 function renderBibitTadSection(outletName) {
-    const { bibit, tad } = getBibitTadByOutlet(outletName);
+  const { bibit, tad } = getBibitTadByOutlet(outletName);
 
-    const buildList = (arr, color, label) => {
-        if (!arr.length) return `
+  const buildList = (arr, color, label) => {
+    if (!arr.length)
+      return `
                     <div class="text-xs text-slate-400 italic p-4 text-center">
                         Tidak ada pegawai ${label} di outlet ini
                     </div>`;
-        return arr.map((p, i) => `
+    return arr
+      .map(
+        (p, i) => `
             <div class="flex items-start gap-3 py-3 px-3 border-b border-slate-50 last:border-0 hover:bg-slate-50/50 transition-colors">
                 <span class="text-xs font-black ${color.text} w-6 mt-1">${i + 1}</span>
                 <div class="flex-1 min-w-0 flex justify-between items-start gap-4">
@@ -222,10 +235,12 @@ function renderBibitTadSection(outletName) {
                     </div>
                 </div>
             </div>
-        `).join('');
-    };
+        `,
+      )
+      .join("");
+  };
 
-    return `
+  return `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 mb-6">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                         <div class="p-4 bg-amber-50 border-b border-amber-100 flex justify-between items-center">
@@ -236,7 +251,7 @@ function renderBibitTadSection(outletName) {
                             <span class="text-[10px] font-black text-amber-600 bg-white px-2 py-1 rounded-full">${bibit.length} orang</span>
                         </div>
                         <div class="max-h-80 overflow-y-auto custom-scrollbar">
-                            ${buildList(bibit, {text: 'text-amber-600'}, 'Trainee')}
+                            ${buildList(bibit, { text: "text-amber-600" }, "Trainee")}
                         </div>
                     </div>
 
@@ -249,7 +264,7 @@ function renderBibitTadSection(outletName) {
                             <span class="text-[10px] font-black text-purple-600 bg-white px-2 py-1 rounded-full">${tad.length} orang</span>
                         </div>
                         <div class="max-h-80 overflow-y-auto custom-scrollbar">
-                            ${buildList(tad, {text: 'text-purple-600'}, 'Outsource')}
+                            ${buildList(tad, { text: "text-purple-600" }, "Outsource")}
                         </div>
                     </div>
                 </div>
@@ -257,10 +272,13 @@ function renderBibitTadSection(outletName) {
 }
 
 function getManningByJobCode(jobCode) {
-const currentGroup = appState.selectedGroup || appState.selectedCabang || "";
-const row = (appState.dataManning || []).find(r =>
-String(r.Job_Code_System || "").trim() === String(jobCode || "").trim() &&
-String(r.Group || "").trim().toLowerCase() === currentGroup.trim().toLowerCase()
-);
-return row ? (parseFloat(row.Manning) || 0) : 0;
+  const currentGroup = appState.selectedGroup || appState.selectedCabang || "";
+  const row = (appState.dataManning || []).find(
+    (r) =>
+      String(r.Job_Code_System || "").trim() === String(jobCode || "").trim() &&
+      String(r.Group || "")
+        .trim()
+        .toLowerCase() === currentGroup.trim().toLowerCase(),
+  );
+  return row ? parseFloat(row.Manning) || 0 : 0;
 }
